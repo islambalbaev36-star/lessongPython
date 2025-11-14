@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Красивый Сайт-Макет</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #f8f9fa;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(to right, #667eea, #764ba2);
+      padding: 20px 0;
+      color: white;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffdd57;
+    }
+
+    .section {
+      padding: 80px 20px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 1s ease;
+    }
+
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero {
+      background: url('https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
+      height: 100vh;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.7);
+    }
+
+    .hero h1 {
+      font-size: 3em;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.3em;
+      max-width: 600px;
+    }
+
+    .btn {
+      margin-top: 20px;
+      padding: 12px 24px;
+      background: #ffdd57;
+      color: #333;
+      border: none;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #ffd633;
+    }
+
+    .services {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 300px;
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    footer {
+      background: #333;
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="#home">Главная</a>
+      <a href="#about">О нас</a>
+      <a href="#services">Услуги</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <h1>Добро пожаловать</h1>
+    <p>Это пример красивого адаптивного сайта с анимацией и современным дизайном.</p>
+    <a href="#about"><button class="btn">Узнать больше</button></a>
+  </section>
+
+  <section class="section" id="about">
+    <h2>О нас</h2>
+    <p>Мы команда разработчиков, создающих красивые и современные сайты.</p>
+  </section>
+
+  <section class="section" id="services">
+    <h2>Наши услуги</h2>
+    <div class="services">
+      <div class="card">
+        <img src="https://source.unsplash.com/300x200/?design" alt="дизайн">
+        <h3>Веб-дизайн</h3>
+        <p>Создаем адаптивный и красивый дизайн под любые устройства.</p>
+      </div>
+      <div class="card">
+        <img src="https://source.unsplash.com/300x200/?code" alt="разработка">
+        <h3>Разработка</h3>
+        <p>Пишем чистый и эффективный код на HTML, CSS, JS.</p>
+      </div>
+      <div class="card">
+        <img src="https://source.unsplash.com/300x200/?seo" alt="seo">
+        <h3>SEO</h3>
+        <p>Оптимизируем сайт под поисковые системы для лучшей видимости.</p>
+      </div>
+    </div>
+  </section>
+ 
+  <section class="section" id="contact">
+    <h2>Контакты</h2>
+    <p>Свяжитесь с нами по email: <a href="mailto:info@example.com">info@example.com</a></p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Красивый Сайт. Все права защищены.</p>
+  </footer>
+
+  <script>
+    const sections = document.querySelectorAll('.section');
+    const showOnScroll = () => {
+      const trigger = window.innerHeight / 1.2;
+      sections.forEach(section => {
+        const top = section.getBoundingClientRect().top;
+        if (top < trigger) {
+          section.classList.add('visible');
+        }
+      });
+    };
+    window.addEventListener('scroll', showOnScroll);
+    window.addEventListener('load', showOnScroll);
+  </script>
+
+</body>
+</html>
